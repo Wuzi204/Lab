@@ -1,0 +1,44 @@
+version: '3.6'
+services:
+  file-upload-1:
+    build: ./File_Upload_1
+    volumes:
+      - ./File_Upload_1/src:/var/www/html
+      - /var/www/html/upload/ # for permission
+    ports:
+      - "12001:80"
+  file-upload-2:
+    build: ./File_Upload_2
+    volumes:
+      - ./File_Upload_2/src:/var/www/html
+      - /var/www/html/upload/ # for permission
+    ports:
+      - "12002:80"
+  file-upload-3:
+    build: ./File_Upload_3
+    volumes:
+      - ./File_Upload_3/src:/var/www/html
+      - /var/www/html/upload/ # for permission
+    ports:
+      - "12003:80"
+  file-upload-4:
+    build: ./File_Upload_4
+    volumes:
+      - ./File_Upload_4/src:/var/www/html
+      - /var/www/html/upload/ # for permission
+    ports:
+      - "12004:80"
+  file-upload-5:
+    build: ./File_Upload_5
+    volumes:
+      - ./File_Upload_5/src:/var/www/html
+      - /var/www/html/upload/ # for permission
+    ports:
+      - "12005:80"
+  file-upload-6:
+    build: ./File_Upload_6
+    volumes:
+      - ./File_Upload_6/src:/var/www/html
+      - /var/www/html/upload/ # for permission
+    ports:
+      - "12006:80"

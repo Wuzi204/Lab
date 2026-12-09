@@ -1,0 +1,24 @@
+version: "3"
+
+services:
+  level01:
+    build: ./oscmdi_1
+    container_name: 'cmdi_lv1' 
+    restart: 'unless-stopped'
+    ports:
+      - "3001:80"
+    volumes:
+      - ./oscmdi_1/src/:/var/www/html/
+  level02:
+    build: ./oscmdi_2
+    container_name: 'cmdi_lv2' 
+    restart: 'unless-stopped'
+    ports:
+      - "3002:80"
+    volumes:
+      - ./oscmdi_2/src/:/var/www/html/:ro
+
+networks:
+  internet: {}
+  no_internet:
+    internal: true

@@ -1,0 +1,26 @@
+version: '3.6'
+services:
+  path_traversal_1:
+    build: ./Path_Traversal_1
+    volumes:
+      - "./Path_Traversal_1/src/:/var/www/html/"
+    ports:
+      - "8091:80"
+  path_traversal_2:
+    build: ./Path_Traversal_2
+    volumes:
+      - "./Path_Traversal_2/src/:/var/www/html/"
+    ports:
+      - "8092:80"
+  path_traversal_3:
+    build: ./Path_Traversal_3
+    volumes:
+      - "./Path_Traversal_3/src/:/var/www/html/"
+    ports:
+      - "8093:80"
+  path_traversal_4:
+    build: ./Path_Traversal_4
+    volumes:
+      - "./Path_Traversal_4/src/:/var/www/html/"
+    ports:
+      - "8094:80"
