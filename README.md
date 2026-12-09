@@ -30,15 +30,19 @@ docker compose down
 
 ## 1. Path Traversal
 
-Khai thác việc đường dẫn file được ghép từ input người dùng mà không kiểm soát,
-dẫn tới đọc/ghi file ngoài thư mục dự kiến.
+**Path Traversal** (còn gọi là Directory Traversal) là lỗ hổng cho phép kẻ tấn
+công truy cập các file và thư mục nằm ngoài phạm vi dự kiến của ứng dụng, bằng
+cách thao túng đường dẫn file được xây dựng từ dữ liệu người dùng. Tuỳ mức độ,
+có thể dẫn tới đọc file nhạy cảm, Local File Inclusion (LFI), hoặc ghi đè file.
 
-| Challenge | Port | Mô tả |
-|-----------|------|-------|
-| Path_Traversal_1 | `8091` | `loadImage.php` ghép `file_name` vào đường dẫn ảnh rồi `readfile()` — không lọc. |
-| Path_Traversal_2 | `8092` | Chặn chuỗi `..` bằng `strpos()`, nhưng vẫn cho phép đường dẫn tuyệt đối. |
-| Path_Traversal_3 | `8093` | LFI qua `info.php?images=` dùng `include` trên đường dẫn `view/` + upload ảnh. Mục tiêu: đọc file bí mật ở thư mục gốc. |
-| Path_Traversal_4 | `8094` | **Zip Slip** — giải nén ZIP và ghi file theo tên entry mà không chuẩn hoá đường dẫn. |
+4 challenge với các mức độ bảo vệ khác nhau:
+
+| Challenge | Port |
+|-----------|------|
+| Path_Traversal_1 | `8091` |
+| Path_Traversal_2 | `8092` |
+| Path_Traversal_3 | `8093` |
+| Path_Traversal_4 | `8094` |
 
 Truy cập: `http://localhost:<port>/`
 
@@ -46,31 +50,39 @@ Truy cập: `http://localhost:<port>/`
 
 ## 2. OS Command Injection
 
-Input người dùng được nối thẳng vào lệnh shell (`shell_exec`) của chức năng ping.
+**OS Command Injection** là lỗ hổng xảy ra khi ứng dụng đưa dữ liệu người dùng
+vào một lệnh thực thi ở hệ điều hành mà không kiểm soát đầy đủ, cho phép kẻ tấn
+công chèn và chạy lệnh tuỳ ý trên server.
 
-| Challenge | Port | Mô tả |
-|-----------|------|-------|
-| oscmdi_1 (`cmdi_lv1`) | `3001` | `ping -c 4 <target>` — nối trực tiếp, không lọc ký tự nào. |
-| oscmdi_2 (`cmdi_lv2`) | `3002` | Có blacklist ký tự (`/`, `` ` ``, `<`, `>`, `-`, space, `()`, `+`, newline). Cần tìm cách bypass. |
+2 challenge với mức độ lọc dữ liệu đầu vào khác nhau:
 
-Truy cập: `http://localhost:<port>/` và gửi field `target`.
+| Challenge | Port |
+|-----------|------|
+| oscmdi_1 (`cmdi_lv1`) | `3001` |
+| oscmdi_2 (`cmdi_lv2`) | `3002` |
+
+Truy cập: `http://localhost:<port>/`
 
 ---
 
 ## 3. File Upload
 
-Mỗi bài siết chặt kiểm tra file upload hơn bài trước — luyện các kỹ thuật bypass tương ứng.
+Lỗ hổng **Unrestricted File Upload** xảy ra khi ứng dụng cho phép tải lên file
+mà không kiểm tra (hoặc kiểm tra thiếu chặt) loại/định dạng file, dẫn tới khả
+năng tải lên và thực thi mã độc trên server.
 
-| Challenge | Port | Cơ chế kiểm tra |
-|-----------|------|-----------------|
-| File_Upload_1 | `12001` | Không kiểm tra gì — upload tuỳ ý. |
-| File_Upload_2 | `12002` | Blacklist đuôi: `php, php3, php4, php5, php7, phtml`. |
-| File_Upload_3 | `12003` | Chỉ kiểm tra phần mở rộng *đầu tiên* sau dấu chấm (`explode('.')[1]`). |
-| File_Upload_4 | `12004` | Kiểm tra `Content-Type` do client gửi (`image/png`, `image/gif`). |
-| File_Upload_5 | `12005` | Blacklist đuôi *cuối* (`php, phtml, phar`) kèm cấu hình Apache/PHP riêng. |
-| File_Upload_6 | `12006` | Kiểm tra MIME thật bằng `finfo` (`image/png|gif|jpeg`) — cần polyglot. |
+6 challenge, mỗi bài áp dụng một cơ chế kiểm tra file chặt hơn bài trước:
 
-Thư mục đích upload: `/upload/` trên mỗi service.
+| Challenge | Port |
+|-----------|------|
+| File_Upload_1 | `12001` |
+| File_Upload_2 | `12002` |
+| File_Upload_3 | `12003` |
+| File_Upload_4 | `12004` |
+| File_Upload_5 | `12005` |
+| File_Upload_6 | `12006` |
+
+Truy cập: `http://localhost:<port>/`
 
 ---
 
